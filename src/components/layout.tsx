@@ -91,26 +91,26 @@ export function AppLayout() {
           <button className="lg:hidden" onClick={() => setOpen(true)}>
             <Menu className="h-5 w-5" />
           </button>
-          <div className="flex items-center gap-2 text-sm">
+          <div className="flex min-w-0 flex-1 items-center gap-2 text-sm">
             <span
               className={cn(
-                "inline-block h-2 w-2 rounded-full",
+                "inline-block h-2 w-2 shrink-0 rounded-full",
                 server?.status === "connected" ? "bg-[#16A34A]" : server ? "bg-amber-500" : "bg-red-500",
               )}
             />
             <span className="hidden text-slate-500 sm:inline">{server?.status === "connected" ? "Connected" : server ? "Unverified" : "Disconnected"}</span>
-            <span className="max-w-[40vw] truncate font-mono text-xs text-slate-700 dark:text-slate-300">{server?.baseUrl}</span>
+            <span className="min-w-0 truncate font-mono text-xs text-slate-700 dark:text-slate-300">{server?.baseUrl}</span>
           </div>
-          <div className="ml-auto flex items-center gap-2">
+          <div className="flex shrink-0 items-center gap-1 sm:gap-2">
             <Button variant="ghost" size="icon" onClick={toggleTheme} title="Toggle theme">
               {theme === "light" ? <Moon className="h-4 w-4" /> : <Sun className="h-4 w-4" />}
             </Button>
             <Button variant="outline" size="sm" onClick={() => navigate("/")}>
-              <Plug className="h-3.5 w-3.5" /> Change Server
+              <Plug className="h-3.5 w-3.5" /> <span className="hidden sm:inline">Change Server</span><span className="sm:hidden">Server</span>
             </Button>
           </div>
         </header>
-        <main className="flex-1 p-4 lg:p-6">
+        <main className="flex-1 p-3 sm:p-4 lg:p-6">
           <Outlet />
         </main>
       </div>

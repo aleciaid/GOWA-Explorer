@@ -133,10 +133,10 @@ export function BuilderPage() {
   };
 
   return (
-    <div className="mx-auto grid max-w-6xl gap-5 lg:grid-cols-2">
-      <div className="space-y-4">
+    <div className="mx-auto grid min-w-0 max-w-6xl gap-5 lg:grid-cols-2">
+      <div className="min-w-0 space-y-4">
         <div>
-          <h1 className="text-xl font-bold">Interactive Message Builder</h1>
+          <h1 className="text-lg font-bold sm:text-xl">Interactive Message Builder</h1>
           <p className="text-sm text-slate-500">Bangun payload untuk POST <code>/send/interactive</code> berdasarkan OpenAPI GOWA.</p>
         </div>
 
@@ -275,7 +275,7 @@ export function BuilderPage() {
         </Card>
       </div>
 
-      <div className="space-y-3">
+      <div className="min-w-0 space-y-3">
         <Card>
           <CardHeader className="flex-row items-center justify-between">
             <CardTitle>JSON Preview</CardTitle>
@@ -293,15 +293,15 @@ export function BuilderPage() {
               onChange={(e) => setJsonOverride(e.target.value)}
               spellCheck={false}
             />
-            <div className="mt-3 flex items-center gap-2">
-              <Button onClick={() => (settings.confirmDestructive ? setConfirm(true) : execute())} disabled={loading || !server}>
+            <div className="mt-3 flex flex-wrap items-center gap-2">
+              <Button className="w-full sm:w-auto" onClick={() => (settings.confirmDestructive ? setConfirm(true) : execute())} disabled={loading || !server}>
                 {loading ? <Loader2 className="h-4 w-4 animate-spin" /> : <Send className="h-4 w-4" />} Send to GOWA
               </Button>
               {!server && <span className="text-xs text-red-500">Belum terhubung.</span>}
             </div>
             {confirm && (
               <Alert variant="warn" className="mt-3">
-                <div className="flex items-center justify-between gap-3">
+                <div className="flex flex-wrap items-center justify-between gap-3">
                   <span className="flex items-center gap-1"><AlertTriangle className="h-3.5 w-3.5" /> Kirim pesan ke {phone}?</span>
                   <span className="flex gap-2">
                     <Button size="sm" variant="outline" onClick={() => setConfirm(false)}>Batal</Button>

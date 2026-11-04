@@ -102,25 +102,20 @@ export function EndpointCard({ endpoint, defaultOpen = false }: { endpoint: Endp
   };
 
   return (
-    <div className="rounded-lg border border-slate-200 bg-white dark:border-slate-800 dark:bg-slate-900">
-      <button className="flex w-full items-center gap-3 p-3 text-left" onClick={() => setOpen((o) => !o)}>
-        <MethodBadge method={endpoint.method} />
-        <button
-          className="shrink-0 font-mono text-sm hover:underline"
-          onClick={(e) => {
-            e.stopPropagation();
-            setOpen((o) => !o);
-          }}
-        >
-          {endpoint.path}
-        </button>
-        <span className="hidden min-w-0 flex-1 truncate text-xs text-slate-500 md:inline">{endpoint.name}</span>
+    <div className="min-w-0 rounded-lg border border-slate-200 bg-white dark:border-slate-800 dark:bg-slate-900">
+      <button className="flex w-full items-start gap-2 p-3 text-left sm:items-center sm:gap-3" onClick={() => setOpen((o) => !o)}>
+        <MethodBadge method={endpoint.method} className="mt-0.5 shrink-0 sm:mt-0" />
+        <span className="flex min-w-0 flex-1 flex-col gap-0.5 sm:flex-row sm:items-center sm:gap-3">
+          <span className="break-all font-mono text-xs hover:underline sm:text-sm">{endpoint.path}</span>
+          <span className="truncate text-[11px] text-slate-500 sm:text-xs md:hidden">{endpoint.name}</span>
+          <span className="hidden min-w-0 flex-1 truncate text-xs text-slate-500 md:inline">{endpoint.name}</span>
+        </span>
         <VerifiedBadge verified={endpoint.verified} />
       </button>
 
       {open && (
-        <div className="space-y-4 border-t border-slate-100 p-4 dark:border-slate-800">
-          <p className="text-sm text-slate-600 dark:text-slate-300">{endpoint.description}</p>
+        <div className="min-w-0 space-y-4 border-t border-slate-100 p-3 dark:border-slate-800 sm:p-4">
+          <p className="break-words text-sm text-slate-600 dark:text-slate-300">{endpoint.description}</p>
 
           <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-[11px] text-slate-500">
             <span>Auth: <b className="text-slate-700 dark:text-slate-200">{endpoint.auth === "none" ? "None" : "Server config"}</b></span>
@@ -186,10 +181,10 @@ export function EndpointCard({ endpoint, defaultOpen = false }: { endpoint: Endp
           </div>
 
           <div className="flex items-center gap-2">
-            <Button size="sm" onClick={executeClick} disabled={loading || !server}>
+            <Button size="sm" className="flex-1 sm:flex-none" onClick={executeClick} disabled={loading || !server}>
               {loading ? <Loader2 className="h-3.5 w-3.5 animate-spin" /> : <Play className="h-3.5 w-3.5" />} Execute
             </Button>
-            <Button size="sm" variant="outline" onClick={() => { setArgs(defaultArgs(endpoint)); setResult(null); setError(null); }}>
+            <Button size="sm" variant="outline" className="flex-1 sm:flex-none" onClick={() => { setArgs(defaultArgs(endpoint)); setResult(null); setError(null); }}>
               <RotateCcw className="h-3.5 w-3.5" /> Reset
             </Button>
           </div>

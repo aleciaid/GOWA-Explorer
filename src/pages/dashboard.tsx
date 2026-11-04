@@ -22,9 +22,9 @@ export function DashboardPage() {
   ];
 
   return (
-    <div className="space-y-5">
+    <div className="min-w-0 space-y-5">
       <div>
-        <h1 className="text-xl font-bold">Dashboard</h1>
+        <h1 className="text-lg font-bold sm:text-xl">Dashboard</h1>
         <p className="text-sm text-slate-500">Ringkasan server GOWA yang sedang terhubung.</p>
       </div>
 

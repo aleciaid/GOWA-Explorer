@@ -15,12 +15,12 @@ export function ExplorerPage() {
 
   return (
     <div className="mx-auto max-w-5xl space-y-4">
-      <div className="flex flex-wrap items-end justify-between gap-3">
+      <div className="flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-end sm:justify-between">
         <div>
-          <h1 className="text-xl font-bold">API Explorer</h1>
+          <h1 className="text-lg font-bold sm:text-xl">API Explorer</h1>
           <p className="text-sm text-slate-500">Klik endpoint, isi parameter, lalu Execute. Semua request memakai server aktif.</p>
         </div>
-        <div className="relative w-64">
+        <div className="relative w-full sm:w-64">
           <Search className="absolute left-2.5 top-2.5 h-4 w-4 text-slate-400" />
           <Input className="pl-8" placeholder="Filter endpoint..." value={q} onChange={(e) => setQ(e.target.value)} />
         </div>
