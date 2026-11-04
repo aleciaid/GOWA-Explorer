@@ -1,0 +1,85 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --color-primary: #2563eb;
+  --color-surface: #ffffff;
+  --color-bg: #f8fafc;
+  --color-ink: #0f172a;
+  --color-success: #16a34a;
+  --color-danger: #dc2626;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
+
+:root {
+  color-scheme: light;
+}
+.dark {
+  color-scheme: dark;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--color-bg);
+  color: var(--color-ink);
+  font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+.dark body {
+  background: #0b1120;
+  color: #e2e8f0;
+}
+
+/* JSON syntax highlight */
+.json-key {
+  color: #7c3aed;
+}
+.json-string {
+  color: #16a34a;
+}
+.json-number {
+  color: #ea580c;
+}
+.json-boolean {
+  color: #2563eb;
+}
+.json-null {
+  color: #94a3b8;
+}
+.dark .json-key {
+  color: #c4b5fd;
+}
+.dark .json-string {
+  color: #86efac;
+}
+.dark .json-number {
+  color: #fdba74;
+}
+.dark .json-boolean {
+  color: #93c5fd;
+}
+
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+  border-radius: 6px;
+}
+.dark ::-webkit-scrollbar-thumb {
+  background: #334155;
+}
+
+textarea.code {
+  font-family: var(--font-mono);
+  tab-size: 2;
+}
