@@ -34,6 +34,8 @@ export interface EndpointDef {
   responseExample?: unknown;
   errorExample?: unknown;
   destructive?: boolean;
+  /** Dihapus/berubah di GOWA v10; tetap ada agar server v9 bisa diuji. */
+  deprecated?: boolean;
   custom?: boolean;
 }
 
@@ -48,6 +50,8 @@ export interface ServerConfig {
   deviceId: string;
   status: "connected" | "unverified" | "disconnected";
   connectedAt?: number;
+  /** Versi server dari GET /app/info (mis. "v10.3.0"), bila terbaca. */
+  version?: string;
 }
 
 export type Transport = "direct" | "proxy";

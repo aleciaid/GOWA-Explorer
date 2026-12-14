@@ -2,7 +2,7 @@ import { Play, Loader2, RotateCcw, AlertTriangle } from "lucide-react";
 import { useEffect, useMemo, useState } from "react";
 import { JsonViewer } from "@/components/json-viewer";
 import { Alert } from "@/components/ui/alert";
-import { MethodBadge, StatusPill, VerifiedBadge } from "@/components/ui/badge";
+import { DeprecatedBadge, MethodBadge, StatusPill, VerifiedBadge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { Input, Label, Textarea } from "@/components/ui/input";
@@ -110,7 +110,7 @@ export function EndpointCard({ endpoint, defaultOpen = false }: { endpoint: Endp
           <span className="truncate text-[11px] text-slate-500 sm:text-xs md:hidden">{endpoint.name}</span>
           <span className="hidden min-w-0 flex-1 truncate text-xs text-slate-500 md:inline">{endpoint.name}</span>
         </span>
-        <VerifiedBadge verified={endpoint.verified} />
+        {endpoint.deprecated ? <DeprecatedBadge /> : <VerifiedBadge verified={endpoint.verified} />}
       </button>
 
       {open && (
@@ -127,7 +127,13 @@ export function EndpointCard({ endpoint, defaultOpen = false }: { endpoint: Endp
             )}
           </div>
 
-          {!endpoint.verified && (
+          {endpoint.deprecated && (
+            <Alert variant="warn" title="Endpoint legacy v9">
+              Endpoint ini dihapus di GOWA v10. Pakai padanan <code>/devices/{"{device_id}"}/*</code> bila server Anda v10.
+            </Alert>
+          )}
+
+          {!endpoint.verified && !endpoint.deprecated && (
             <Alert variant="warn" title="Belum Diverifikasi">
               Format endpoint/payload untuk versi GOWA Anda belum diuji. Ini bukan endpoint yang diklaim resmi — edit payload bila perlu.
             </Alert>

@@ -16,6 +16,7 @@ export interface ConnectCheck {
   authOk: boolean;
   message: string;
   body?: string;
+  version?: string;
 }
 
 /** Cek auth memakai endpoint ber-auth (default /app/info). 2xx = koneksi + kredensial OK. */
@@ -24,7 +25,16 @@ export async function checkAuthEndpoint(server: ServerConfig, settings: Explorer
   try {
     const res = await executeRequest({ server, settings, endpoint });
     const body = prettyJson(res.body).slice(0, 500);
-    if (res.status >= 200 && res.status < 300) return { status: res.status, ok: true, authOk: true, message: `LIVE · ${path} → ${res.status}`, body };
+    let version: string | undefined;
+    try {
+      const parsed = JSON.parse(res.body);
+      const v = parsed?.results?.version ?? parsed?.version;
+      if (typeof v === "string") version = v;
+    } catch {
+      /* bukan JSON */
+    }
+    if (res.status >= 200 && res.status < 300)
+      return { status: res.status, ok: true, authOk: true, message: `LIVE · ${path} → ${res.status}${version ? ` · ${version}` : ""}`, body, version };
     if (res.status === 401) return { status: res.status, ok: false, authOk: false, message: `401 Unauthorized — username/password salah (${path}).`, body };
     if (res.status === 403) return { status: res.status, ok: false, authOk: false, message: `403 Forbidden — auth diterima tetapi akses ditolak (${path}).`, body };
     if (res.status === 404) return { status: res.status, ok: false, authOk: true, message: `404 — path ${path} tidak ada di versi server ini. Coba path lain.`, body };
@@ -74,7 +84,7 @@ export function ConnectServerPage() {
         };
         const check = await checkAuthEndpoint(server, nextSettings, authPath);
         if (check.ok) {
-          connect({ ...server, status: "connected" });
+          connect({ ...server, status: "connected", version: check.version });
           navigate("/docs");
           return;
         }

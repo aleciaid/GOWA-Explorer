@@ -37,6 +37,14 @@ export function Badge({ children, className }: { children: React.ReactNode; clas
   );
 }
 
+export function DeprecatedBadge() {
+  return (
+    <span className="inline-flex shrink-0 items-center rounded-full bg-slate-100 px-2 py-0.5 text-[10px] font-semibold text-slate-500 ring-1 ring-slate-300 dark:bg-slate-800 dark:text-slate-400 dark:ring-slate-600">
+      Legacy v9
+    </span>
+  );
+}
+
 export function StatusPill({ status, ok }: { status: number | null; ok: boolean }) {
   const cls = ok
     ? "bg-emerald-50 text-emerald-700 ring-emerald-200 dark:bg-emerald-950 dark:text-emerald-300 dark:ring-emerald-800"

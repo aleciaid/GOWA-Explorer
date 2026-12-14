@@ -47,6 +47,7 @@ export function DashboardPage() {
               }
             />
             <Row label="Authentication" value={server?.authType === "basic" ? "HTTP Basic" : "None"} />
+            <Row label="Server Version" value={server?.version ?? "-"} />
             <Row label="Device ID" value={server?.deviceId || "-"} />
             <Row label="Transport" value={settings.transport === "direct" ? "Direct (browser)" : "Proxy"} />
           </CardContent>

@@ -8,7 +8,8 @@
     "build": "tsc --noEmit -p tsconfig.json && vite build",
     "preview": "vite preview",
     "start": "tsx server/index.ts",
-    "typecheck": "tsc --noEmit -p tsconfig.json"
+    "typecheck": "tsc --noEmit -p tsconfig.json",
+    "check:endpoints": "tsx scripts/check-endpoints.ts"
   },
   "dependencies": {
     "@radix-ui/react-dialog": "^1.3.1",

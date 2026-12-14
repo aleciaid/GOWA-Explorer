@@ -23,7 +23,7 @@ const NAV = [
   { to: "/dashboard", label: "Dashboard", icon: LayoutDashboard },
   { to: "/docs", label: "API Documentation", icon: BookOpen },
   { to: "/explorer", label: "API Explorer", icon: TerminalSquare },
-  { to: "/builder", label: "Interactive Builder", icon: MessageSquareCode },
+  { to: "/builder", label: "Message Builder", icon: MessageSquareCode },
   { to: "/history", label: "Request History", icon: History },
   { to: "/endpoints", label: "Endpoint Manager", icon: Wrench },
   { to: "/settings", label: "Settings", icon: Settings },

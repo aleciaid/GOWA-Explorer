@@ -3,7 +3,7 @@ import { useMemo, useState } from "react";
 import { useSearchParams } from "react-router-dom";
 import { EndpointCard } from "@/components/endpoint-card";
 import { Input } from "@/components/ui/input";
-import { CATEGORIES } from "@/lib/endpoints";
+import { CATEGORIES, CATEGORY_NOTES } from "@/lib/endpoints";
 import { cn } from "@/lib/utils";
 import { useApp } from "@/state/app";
 
@@ -63,7 +63,8 @@ export function DocsPage() {
         <div>
           <h1 className="text-lg font-bold sm:text-xl">API Documentation</h1>
           <p className="text-sm text-slate-500">
-            {filtered.length} endpoint. Label <b>OpenAPI</b> = terdaftar di OpenAPI GOWA; <b>Belum Diverifikasi</b> = format dapat berbeda antarversi.
+            {filtered.length} endpoint · registry GOWA OpenAPI <b>v10.3.0</b>. Label <b>OpenAPI</b> = ada di spec;{" "}
+            <b>Legacy v9</b> = dihapus di v10; <b>Belum Diverifikasi</b> = format dapat berbeda antarversi.
           </p>
         </div>
         {Object.entries(grouped).map(([category, list]) => (
@@ -71,6 +72,11 @@ export function DocsPage() {
             <h2 className="text-sm font-semibold text-slate-700 dark:text-slate-200">
               {category} <span className="text-xs font-normal text-slate-400">({list.length})</span>
             </h2>
+            {CATEGORY_NOTES[category] && (
+              <p className="rounded-md border border-blue-200 bg-blue-50 p-2.5 text-[11px] leading-relaxed text-blue-900 dark:border-blue-900 dark:bg-blue-950 dark:text-blue-200">
+                {CATEGORY_NOTES[category]}
+              </p>
+            )}
             {list.map((e) => (
               <EndpointCard key={e.id} endpoint={e} />
             ))}
