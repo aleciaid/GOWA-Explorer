@@ -9,21 +9,31 @@ for (const e of BUILTIN_ENDPOINTS) {
 const unknown = BUILTIN_ENDPOINTS.filter((e) => !CATEGORIES.includes(e.category)).map((e) => e.category);
 const strayNotes = Object.keys(CATEGORY_NOTES).filter((c) => !CATEGORIES.includes(c));
 const find = (m: string, p: string) => BUILTIN_ENDPOINTS.find((e) => e.method === m && e.path === p);
+const param = (id: string, name: string) => find("GET", "/chats") && BUILTIN_ENDPOINTS.find((e) => e.id === id)?.params?.some((p) => p.name === name);
 
 const checks: [string, boolean][] = [
   ["id unik", dups.length === 0],
   ["semua kategori dikenali", unknown.length === 0],
   ["catatan kategori valid", strayNotes.length === 0],
   ["/app/login hanya legacy", !BUILTIN_ENDPOINTS.some((e) => e.path === "/app/login" && !e.deprecated)],
-  ["POST /devices/{device_id}/login", find("POST", "/devices/{device_id}/login")?.verified === true],
+  ["GET /devices/{device_id}/login", find("GET", "/devices/{device_id}/login")?.verified === true],
+  ["POST /devices/{device_id}/login/code", !!find("POST", "/devices/{device_id}/login/code")],
   ["DELETE /devices/{device_id}", !!find("DELETE", "/devices/{device_id}")],
-  ["POST /devices/{device_id}/reconnect", !!find("POST", "/devices/{device_id}/reconnect")],
   ["PUT /devices/{device_id}/proxy", !!find("PUT", "/devices/{device_id}/proxy")],
+  ["GET /labels", find("GET", "/labels")?.verified === true],
+  ["POST /labels", !!find("POST", "/labels")],
+  ["PATCH /labels/{label_id}", !!find("PATCH", "/labels/{label_id}")],
+  ["DELETE /labels/{label_id}", !!find("DELETE", "/labels/{label_id}")],
+  ["POST /chat/{chat_jid}/label", !!find("POST", "/chat/{chat_jid}/label")],
+  ["POST /chat/{chat_jid}/mute", !!find("POST", "/chat/{chat_jid}/mute")],
+  ["POST /chat/{chat_jid}/delete", !!find("POST", "/chat/{chat_jid}/delete")],
   ["POST /chat/{chat_jid}/read", !!find("POST", "/chat/{chat_jid}/read")],
-  ["POST /message/{message_id}/pin", !!find("POST", "/message/{message_id}/pin")],
-  ["GET /call/logs", !!find("GET", "/call/logs")],
+  ["POST /newsletter/mute", !!find("POST", "/newsletter/mute")],
+  ["chars: label_id + include_labels", !!param("chats-list", "label_id") && !!param("chats-list", "include_labels")],
+  ["messages: include_labels", !!param("chat-messages", "include_labels")],
+  ["POST /message/{message_id}/poll-vote", !!find("POST", "/message/{message_id}/poll-vote")],
   ["POST /send/blasts/preview", !!find("POST", "/send/blasts/preview")],
-  ["GET /user/my/contacts/detailed", !!find("GET", "/user/my/contacts/detailed")],
+  ["GET /call/logs", !!find("GET", "/call/logs")],
   ["GET /metrics", !!find("GET", "/metrics")],
   ["POST /send/interactive", !!find("POST", "/send/interactive")],
 ];

@@ -9,7 +9,8 @@
     "preview": "vite preview",
     "start": "tsx server/index.ts",
     "typecheck": "tsc --noEmit -p tsconfig.json",
-    "check:endpoints": "tsx scripts/check-endpoints.ts"
+    "check:endpoints": "tsx scripts/check-endpoints.ts",
+    "diff:spec": "tsx scripts/diff-spec.ts"
   },
   "dependencies": {
     "@radix-ui/react-dialog": "^1.3.1",

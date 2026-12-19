@@ -63,7 +63,7 @@ export function DocsPage() {
         <div>
           <h1 className="text-lg font-bold sm:text-xl">API Documentation</h1>
           <p className="text-sm text-slate-500">
-            {filtered.length} endpoint · registry GOWA OpenAPI <b>v10.3.0</b>. Label <b>OpenAPI</b> = ada di spec;{" "}
+            {filtered.length} endpoint · registry GOWA OpenAPI <b>v10.7.0</b>. Label <b>OpenAPI</b> = ada di spec;{" "}
             <b>Legacy v9</b> = dihapus di v10; <b>Belum Diverifikasi</b> = format dapat berbeda antarversi.
           </p>
         </div>

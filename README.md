@@ -34,24 +34,38 @@ Textarea JSON dan field teks (message/body/card body) punya tombol **Emoji** unt
 
 ## Endpoint registry
 
-`src/lib/endpoints.ts` — bersumber dari `docs/openapi.yaml` repo GOWA **info.version 10.3.0**. `verified: true` = terdaftar di OpenAPI; endpoint multipart (image/audio/file/video/sticker/blast/avatar) ditandai **Belum Diverifikasi** karena Explorer mengirim JSON, bukan form-data.
+`src/lib/endpoints.ts` — bersumber dari `docs/openapi.yaml` repo GOWA **info.version 10.7.0**, 144 operasi (semua tercakup). `verified: true` = terdaftar di OpenAPI; endpoint multipart (image/audio/file/video/sticker/blast/avatar) ditandai **Belum Diverifikasi** karena Explorer mengirim JSON, bukan form-data.
 
 Perubahan v10 yang sudah diterapkan:
 
 | Area | Perubahan |
 |---|---|
-| REST | `/app/login|logout|reconnect|status|devices|passkey` dihapus → `/devices/{id}/*`; login/logout/reconnect kini **POST** |
+| REST | `/app/login|logout|reconnect|status|devices|passkey` dihapus → `/devices/{id}/*`; login QR = **GET** `/devices/{id}/login`, `login/code`/`logout`/`reconnect` = **POST** |
 | Baru | passkey trio, device proxy (GET/PUT/check), `DELETE /devices/{id}`, `/metrics`, `/user/block|unblock|my/blocklist`, `/user/my/contacts/detailed`, `/message/{id}/pin|unpin`, `/chat/{jid}/read`, `/call/*` (9), `/send/blasts/*` (8) |
 | Pagination | envelope tetap `results`, isinya `{ data, pagination: { limit, offset, total } }` — **bukan** `data`/`pagination` di top-level |
 | Method | `/chat/{chat_jid}/history` → POST |
 | Webhook | `device_id` = ID device, JID akun di `device_jid`, `session_id` dihapus, `timestamp` top-level; event `device.paired/connected/disconnected`, `call.accept/reject/terminate` |
 
+### v10.7 — Labels & notifications
+
+| Hal | Detail |
+|---|---|
+| Sebelum upgrade | Backup database. GOWA membuat tabel label saat startup; **v10.6.1 tidak bisa membuka skema baru** (PostgreSQL: simpan backup pra-upgrade untuk rollback) |
+| Capability | Cek `results.labels` dan `results.chat_mute` di `GET /app/info`; UI Chats butuh gowa-ui v1.21.0+ |
+| Alur label | `GET /labels` → `POST /chat/{chat_jid}/label` `{"label_id":"2","labeled":true}` → `GET /chats?label_id=2` |
+| include_labels | `label_id` memfilter tanpa menyertakan ID; tambahkan `include_labels=true` di `/chats` atau `/chat/{chat_jid}/messages` untuk melihat array `labels`. MCP menyertakannya otomatis |
+| Label CRUD | `POST /labels` (name, color 0–19), `PATCH /labels/{id}` (name/color), `DELETE /labels/{id}`; daftar bawaan (UNREAD dll) immutable → 400 |
+| Mute | `POST /chat/{chat_jid}/mute` `{muted, duration_seconds}`: 28800 / 604800 / 0 (=selamanya), tanpa field = selamanya. Channel: `/newsletter/mute|unmute`, `live-updates` GET/POST/DELETE |
+| Delete chat | `POST /chat/{chat_jid}/delete` — riwayat lokal hilang, media terunduh/call log/jadwal tetap |
+| MCP | `whatsapp:read` (list), `whatsapp:manage` (create/edit/apply), `whatsapp:delete` (hapus label). n8n: GOWA package 4.5.0+ / node v2 |
+
 Endpoint `/app/*` lama tetap tersedia di kategori **Legacy (v9)** dengan label agar server v9 masih bisa diuji. Badge **Legacy v9** + peringatan tampil di kartu endpoint.
 
-Cek konsistensi registry:
+Cek konsistensi registry dan bandingkan dengan spec terbaru:
 
 ```bash
 npm run check:endpoints
+npx tsx scripts/diff-spec.ts path/ke/openapi.yaml
 ```
 
 Edit endpoint bawaan di Endpoint Manager hanya menyimpan *override* di localStorage; definisi asli tetap. Custom endpoint & config bisa diekspor/impor JSON.
